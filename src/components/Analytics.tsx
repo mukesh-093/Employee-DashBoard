@@ -50,6 +50,7 @@ const Analytics: React.FC = () => {
                   width={barWidth}
                   height={barHeight}
                   fill="blue"
+                  className="chart-bar"
                 />
                 <text
                   x={index * (barWidth + barGap) + barWidth / 2}
@@ -76,7 +77,7 @@ const Analytics: React.FC = () => {
         <h2 className="text-xl font-semibold">City Map</h2>
         <svg width={100} height={100} viewBox="0 0 100 100">
           {Object.entries(cityCoords).map(([city, coord]) => (
-            <circle key={city} cx={coord.x} cy={coord.y} r={3} fill="red" />
+            <circle key={city} cx={coord.x} cy={coord.y} r={3} fill="red" className="map-circle" />
           ))}
         </svg>
         <p>City coordinates are hardcoded for demonstration. In a real app, use a mapping service.</p>

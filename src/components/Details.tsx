@@ -89,7 +89,7 @@ const Details: React.FC = () => {
       <h1 className="text-2xl font-bold mb-4">Employee Details - ID: {id}</h1>
       <div className="mb-4">
         <video ref={videoRef} autoPlay className="border border-gray-300"></video>
-        <button onClick={capturePhoto} className="mt-2 px-4 py-2 bg-blue-500 text-white rounded">
+        <button onClick={capturePhoto} className="button-primary mr-4 px-4 py-2 text-white rounded">
           Capture Photo
         </button>
       </div>
@@ -105,14 +105,14 @@ const Details: React.FC = () => {
           ref={signatureCanvasRef}
           width={400}
           height={200}
-          className="border border-gray-300"
+          className="canvas-signature"
           onMouseDown={startDrawing}
           onMouseMove={draw}
           onMouseUp={stopDrawing}
           onMouseLeave={stopDrawing}
         ></canvas>
       </div>
-      <button onClick={mergeImages} className="px-4 py-2 bg-green-500 text-white rounded">
+      <button onClick={mergeImages} className="button-secondary px-4 py-2 text-white rounded">
         Merge and Proceed
       </button>
       <canvas ref={canvasRef} style={{ display: 'none' }}></canvas>

@@ -72,7 +72,11 @@ const List: React.FC = () => {
   const visibleData = data.slice(startIndex, endIndex);
 
   if (loading) {
-    return <div className="flex justify-center items-center h-screen">Loading...</div>;
+    return (
+      <div className="flex justify-center items-center h-screen">
+        <div className="loading-spinner"></div>
+      </div>
+    );
   }
 
   if (!Array.isArray(data)) {
@@ -92,7 +96,7 @@ const List: React.FC = () => {
             {visibleData.map((employee, index) => (
               <div
                 key={employee.id}
-                className="flex border-b border-gray-200 cursor-pointer hover:bg-gray-100"
+                className="employee-row flex border-b border-gray-200 cursor-pointer p-2"
                 style={{ height: ROW_HEIGHT }}
                 onClick={() => navigate(`/details/${employee.id}`)}
               >
