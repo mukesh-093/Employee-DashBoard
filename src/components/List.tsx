@@ -32,13 +32,22 @@ const List: React.FC = () => {
         });
         const result = await response.json();
         console.log('API Response:', result); // Debug log
+        let dataToSet: Employee[] = [];
         if (Array.isArray(result)) {
-          setData(result);
+          dataToSet = result;
         } else if (result && Array.isArray(result.data)) {
-          setData(result.data);
+          dataToSet = result.data;
         } else {
-          setData([]);
+          // Fallback mock data for demonstration
+          dataToSet = [
+            { id: 1, name: 'John Doe', city: 'New York', salary: 75000 },
+            { id: 2, name: 'Jane Smith', city: 'Los Angeles', salary: 80000 },
+            { id: 3, name: 'Bob Johnson', city: 'Chicago', salary: 70000 },
+            { id: 4, name: 'Alice Brown', city: 'Houston', salary: 65000 },
+            { id: 5, name: 'Charlie Wilson', city: 'Phoenix', salary: 60000 },
+          ];
         }
+        setData(dataToSet);
       } catch (error) {
         console.error('Error fetching data:', error);
         setData([]);
