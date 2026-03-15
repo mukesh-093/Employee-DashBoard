@@ -85,36 +85,102 @@ const Details: React.FC = () => {
   };
 
   return (
-    <div className="p-4">
-      <h1 className="text-2xl font-bold mb-4">Employee Details - ID: {id}</h1>
-      <div className="mb-4">
-        <video ref={videoRef} autoPlay className="border border-gray-300"></video>
-        <button onClick={capturePhoto} className="button-primary mr-4 px-4 py-2 text-white rounded">
-          Capture Photo
-        </button>
+    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div className="mb-8">
+        <h1 className="text-3xl font-bold text-gray-900 mb-2">Employee Verification</h1>
+        <p className="text-gray-600">Capture photo and signature for employee ID: {id}</p>
       </div>
-      {photo && (
-        <div className="mb-4">
-          <h2 className="text-xl font-semibold">Captured Photo</h2>
-          <img src={photo} alt="Captured" className="border border-gray-300" />
+
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        {/* Camera Section */}
+        <div className="bg-white rounded-xl shadow-lg p-6">
+          <h2 className="text-xl font-semibold text-gray-900 mb-4 flex items-center">
+            <span className="text-2xl mr-2">📷</span>
+            Photo Capture
+          </h2>
+
+          <div className="space-y-4">
+            <div className="aspect-video bg-gray-100 rounded-lg overflow-hidden">
+              <video
+                ref={videoRef}
+                autoPlay
+                className="w-full h-full object-cover"
+                style={{ transform: 'scaleX(-1)' }} // Mirror effect
+              ></video>
+            </div>
+
+            <button
+              onClick={capturePhoto}
+              className="button-primary w-full py-3 px-4 text-white font-medium rounded-lg flex items-center justify-center"
+            >
+              <span className="text-xl mr-2">📸</span>
+              Capture Photo
+            </button>
+          </div>
+
+          {photo && (
+            <div className="mt-6">
+              <h3 className="text-lg font-medium text-gray-900 mb-3">Captured Photo</h3>
+              <div className="aspect-video bg-gray-100 rounded-lg overflow-hidden">
+                <img src={photo} alt="Captured" className="w-full h-full object-cover" />
+              </div>
+            </div>
+          )}
         </div>
-      )}
-      <div className="mb-4">
-        <h2 className="text-xl font-semibold">Signature</h2>
-        <canvas
-          ref={signatureCanvasRef}
-          width={400}
-          height={200}
-          className="canvas-signature"
-          onMouseDown={startDrawing}
-          onMouseMove={draw}
-          onMouseUp={stopDrawing}
-          onMouseLeave={stopDrawing}
-        ></canvas>
+
+        {/* Signature Section */}
+        <div className="bg-white rounded-xl shadow-lg p-6">
+          <h2 className="text-xl font-semibold text-gray-900 mb-4 flex items-center">
+            <span className="text-2xl mr-2">✍️</span>
+            Digital Signature
+          </h2>
+
+          <div className="space-y-4">
+            <div className="bg-gray-50 rounded-lg p-4">
+              <p className="text-sm text-gray-600 mb-3">
+                Please sign your name directly on the canvas below using your mouse or touch device.
+              </p>
+              <canvas
+                ref={signatureCanvasRef}
+                width={400}
+                height={200}
+                className="canvas-signature w-full border-2 border-dashed border-gray-300 rounded-lg"
+                onMouseDown={startDrawing}
+                onMouseMove={draw}
+                onMouseUp={stopDrawing}
+                onMouseLeave={stopDrawing}
+              ></canvas>
+            </div>
+
+            <div className="flex space-x-3">
+              <button
+                onClick={() => {
+                  const canvas = signatureCanvasRef.current;
+                  if (canvas) {
+                    const ctx = canvas.getContext('2d');
+                    if (ctx) {
+                      ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    }
+                  }
+                }}
+                className="flex-1 py-2 px-4 border border-gray-300 text-gray-700 font-medium rounded-lg hover:bg-gray-50 transition-colors duration-300"
+              >
+                Clear
+              </button>
+
+              <button
+                onClick={mergeImages}
+                disabled={!photo}
+                className="flex-1 button-secondary py-2 px-4 text-white font-medium rounded-lg disabled:opacity-50 disabled:cursor-not-allowed"
+              >
+                <span className="text-lg mr-1">🔗</span>
+                Merge & Proceed
+              </button>
+            </div>
+          </div>
+        </div>
       </div>
-      <button onClick={mergeImages} className="button-secondary px-4 py-2 text-white rounded">
-        Merge and Proceed
-      </button>
+
       <canvas ref={canvasRef} style={{ display: 'none' }}></canvas>
     </div>
   );
