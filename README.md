@@ -1,46 +1,41 @@
-# Getting Started with Create React App
+# Employee Insights Dashboard
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A React TypeScript application for employee data visualization with authentication, virtualization, camera integration, and custom SVG charts.
 
-## Available Scripts
+## Features
 
-In the project directory, you can run:
+- **Secure Authentication**: Login with persistent session using localStorage.
+- **High-Performance Grid**: Custom virtualization for large datasets.
+- **Identity Verification**: Camera capture and signature overlay.
+- **Data Visualization**: Custom SVG charts and simple map representation.
 
-### `npm start`
+## Intentional Bug
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+**Location**: `src/components/List.tsx`, `handleScroll` function.
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+**Description**: The `setDummy(dummy + 1)` call in `handleScroll` causes unnecessary re-renders on every scroll event, leading to performance degradation. This is a stale closure issue where the state update triggers a re-render loop during scrolling.
 
-### `npm test`
+**Why**: To demonstrate a common performance pitfall in React event handlers without proper memoization or debouncing.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Virtualization Math
 
-### `npm run build`
+The virtualization calculates visible rows based on scroll position:
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+- `startIndex = max(0, floor(scrollTop / ROW_HEIGHT) - BUFFER)`
+- `endIndex = min(data.length, startIndex + ceil(containerHeight / ROW_HEIGHT) + BUFFER)`
+- Only renders items from `startIndex` to `endIndex` to improve performance for large lists.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Setup
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+1. Clone the repository.
+2. Run `npm install`.
+3. Run `npm start`.
 
-### `npm run eject`
+## Credentials
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+- Username: testuser
+- Password: Test123
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## API
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
-
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
+Fetches data from `https://backend.jotish.in/backend_dev/gettabledata.php` with POST payload `{"username":"test", "password":"123456"}`.
