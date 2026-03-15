@@ -8,7 +8,7 @@ interface Employee {
   salary: number;
 }
 
-const ROW_HEIGHT = 50;
+const ROW_HEIGHT = 80;
 const BUFFER = 5;
 
 const List: React.FC = () => {
@@ -126,8 +126,7 @@ const List: React.FC = () => {
               {visibleData.map((employee, index) => (
                 <div
                   key={employee.id}
-                  className="employee-row group cursor-pointer transition-all duration-200 hover:shadow-md hover:scale-[1.01]"
-                  style={{ height: ROW_HEIGHT }}
+                  className="employee-row group cursor-pointer transition-all duration-200 hover:shadow-md"
                   onClick={() => navigate(`/details/${employee.id}`)}
                 >
                   <div className="grid grid-cols-5 gap-4 items-center px-6 py-3 border-b border-gray-100 bg-white hover:bg-gradient-to-r hover:from-blue-50 hover:to-purple-50">
