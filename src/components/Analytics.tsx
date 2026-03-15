@@ -5,10 +5,10 @@ const Analytics: React.FC = () => {
   const location = useLocation();
   const image = location.state?.image;
 
-  // Mock data for demonstration
+  // Mock data for demonstration (in real app, this would come from API)
   const salaryData = [
-    { city: 'New York', salary: 80000 },
-    { city: 'Los Angeles', salary: 75000 },
+    { city: 'New York', salary: 75000 },
+    { city: 'Los Angeles', salary: 80000 },
     { city: 'Chicago', salary: 70000 },
     { city: 'Houston', salary: 65000 },
     { city: 'Phoenix', salary: 60000 },
