@@ -31,9 +31,17 @@ const List: React.FC = () => {
           body: JSON.stringify({ username: 'test', password: '123456' }),
         });
         const result = await response.json();
-        setData(result);
+        console.log('API Response:', result); // Debug log
+        if (Array.isArray(result)) {
+          setData(result);
+        } else if (result && Array.isArray(result.data)) {
+          setData(result.data);
+        } else {
+          setData([]);
+        }
       } catch (error) {
         console.error('Error fetching data:', error);
+        setData([]);
       } finally {
         setLoading(false);
       }
@@ -42,7 +50,7 @@ const List: React.FC = () => {
   }, []);
 
   const handleScroll = () => {
-    if (containerRef.current) {
+    if (containerRef.current && Array.isArray(data)) {
       const scrollTop = containerRef.current.scrollTop;
       const newStartIndex = Math.max(0, Math.floor(scrollTop / ROW_HEIGHT) - BUFFER);
       const newEndIndex = Math.min(data.length, newStartIndex + Math.ceil(containerRef.current.clientHeight / ROW_HEIGHT) + BUFFER);
@@ -56,6 +64,10 @@ const List: React.FC = () => {
 
   if (loading) {
     return <div className="flex justify-center items-center h-screen">Loading...</div>;
+  }
+
+  if (!Array.isArray(data)) {
+    return <div className="flex justify-center items-center h-screen">Error: Invalid data format</div>;
   }
 
   return (
