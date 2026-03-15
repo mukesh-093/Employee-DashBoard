@@ -19,15 +19,54 @@
 }
 
 .employee-row {
-  transition: all 0.3s ease;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   border-radius: 8px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  margin: 2px 0;
+  background: white;
 }
 
 .employee-row:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+  transform: translateY(-2px) scale(1.01);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
   background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+  border: 1px solid rgba(59, 130, 246, 0.1);
+}
+
+.employee-row:active {
+  transform: translateY(0) scale(0.99);
+  transition: all 0.1s ease;
+}
+
+/* Avatar animations */
+.employee-avatar {
+  transition: all 0.3s ease;
+}
+
+.employee-row:hover .employee-avatar {
+  transform: scale(1.1);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Status badges */
+.status-badge {
+  transition: all 0.3s ease;
+}
+
+.employee-row:hover .status-badge {
+  transform: scale(1.05);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Action buttons */
+.action-button {
+  transition: all 0.3s ease;
+  border-radius: 6px;
+}
+
+.employee-row:hover .action-button {
+  transform: scale(1.05);
+  box-shadow: 0 4px 8px rgba(59, 130, 246, 0.3);
 }
 
 .button-primary {
